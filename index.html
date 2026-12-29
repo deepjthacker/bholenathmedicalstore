@@ -99,6 +99,17 @@
     .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
     .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
     .service-card { min-height: 205px; padding: 24px 21px; border: 1px solid var(--line); border-radius: 17px; background: #fff; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+
+    /* Distinct soft colour palettes for each pharmacy service card */
+    .service-grid .service-card:nth-child(1){background:linear-gradient(145deg,#eef4fc 0%,#dfeafa 100%);border-color:#cad9ed}
+    .service-grid .service-card:nth-child(2){background:linear-gradient(145deg,#fff3e9 0%,#fbe5d5 100%);border-color:#efd2bd}
+    .service-grid .service-card:nth-child(3){background:linear-gradient(145deg,#f2f0fb 0%,#e7e2f7 100%);border-color:#d8d0ee}
+    .service-grid .service-card:nth-child(4){background:linear-gradient(145deg,#eaf7f4 0%,#d9eee9 100%);border-color:#c4e1d9}
+    .service-grid .service-card:nth-child(1) .service-icon{background:rgba(255,255,255,.7)}
+    .service-grid .service-card:nth-child(2) .service-icon{background:rgba(255,255,255,.7)}
+    .service-grid .service-card:nth-child(3) .service-icon{background:rgba(255,255,255,.7)}
+    .service-grid .service-card:nth-child(4) .service-icon{background:rgba(255,255,255,.7)}
+
     .service-card:hover { transform: translateY(-4px); border-color: #b9d9dc; box-shadow: var(--shadow); }
     .service-icon { display: grid; width: 46px; height: 46px; margin-bottom: 19px; place-items: center; border-radius: 14px; background: #edf6f7; color: var(--teal-dark); }
     .service-icon svg { width: 22px; height: 22px; }
