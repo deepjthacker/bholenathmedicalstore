@@ -1,0 +1,18 @@
+{
+  "name": "Bholenath Medical Store",
+  "short_name": "BMS",
+  "description": "BMS — Better Medical Solutions",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#102b46",
+  "icons": [
+    {
+      "src": "logo-small.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
