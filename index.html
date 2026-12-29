@@ -214,6 +214,31 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+
+    /* BMS 3D interaction layer — based on the supplied reference */
+    .perspective-stage{perspective:1200px;perspective-origin:50% 48%}.preserve-3d{transform-style:preserve-3d}
+    .hero-3d-stack{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+    .hero-layer-base{transform:translateZ(0)}.hero-layer-mid{transform:translateZ(35px)}.hero-layer-top{transform:translateZ(70px)}
+    .hero-photo{transform-style:preserve-3d;transition:box-shadow .35s ease}
+    .hero-3d-stack:before,.hero-3d-stack:after{position:absolute;z-index:-1;content:"";pointer-events:none;border-radius:28px}
+    .hero-3d-stack:before{inset:22px -18px -18px 22px;background:linear-gradient(145deg,rgba(22,143,157,.2),rgba(16,43,70,.08));transform:translateZ(-34px) rotate(3deg)}
+    .hero-3d-stack:after{width:170px;height:170px;right:-38px;top:-42px;border:1px solid rgba(22,143,157,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(22,143,157,.045),0 0 0 38px rgba(22,143,157,.025);transform:translateZ(-52px)}
+    .hero-float-chip{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(255,255,255,.82);border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 16px 36px rgba(16,43,70,.13);backdrop-filter:blur(14px);color:var(--navy);font-size:11px;font-weight:850;transform-style:preserve-3d}
+    .hero-float-chip:before{width:8px;height:8px;border-radius:50%;background:var(--teal);content:"";box-shadow:0 0 0 5px rgba(22,143,157,.12)}
+    .hero-float-one{left:-28px;top:36px;animation:bmsFloatOne 6s ease-in-out infinite}.hero-float-two{right:12px;bottom:100px;animation:bmsFloatTwo 7s ease-in-out infinite 1s}
+    @keyframes bmsFloatOne{0%,100%{transform:translate3d(0,0,48px)}50%{transform:translate3d(0,-10px,48px)}}
+    @keyframes bmsFloatTwo{0%,100%{transform:translate3d(0,0,70px)}50%{transform:translate3d(0,-14px,70px)}}
+    .tilt-card{position:relative;transform-style:preserve-3d;transition:transform .2s cubic-bezier(.25,.46,.45,.94),box-shadow .3s ease,border-color .3s ease;will-change:transform;overflow:hidden}
+    .tilt-card:hover{box-shadow:0 24px 48px -12px rgba(15,43,70,.16),0 0 0 1px rgba(22,143,157,.18);border-color:#b9d9dc}
+    .tilt-card-content{position:relative;z-index:1;transform:translateZ(24px);transform-style:preserve-3d}
+    .card-glare{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 64%);opacity:0;transition:opacity .3s ease}
+    .tilt-card:hover .card-glare{opacity:1}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+    .reveal.active{opacity:1;transform:translateY(0)}
+    .hero{background-image:radial-gradient(rgba(15,43,70,.055) 1px,transparent 1px),linear-gradient(115deg,#f5f9fb 0%,#edf5f7 57%,#e4f2f2 100%);background-size:28px 28px,auto}
+    @media(max-width:720px){.hero-3d-stack{transform:none!important}.hero-float-one{left:-5px;top:12px}.hero-float-two{right:4px;bottom:88px}.hero-float-chip{padding:9px 11px;font-size:10px}.hero-3d-stack:before{inset:12px -7px -10px 10px}.hero-3d-stack:after{right:-10px;top:-20px;width:115px;height:115px}}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-float-chip{animation:none}.hero-3d-stack,.tilt-card{transition:none}}
+
   </style>
   <script type="application/ld+json">
   {
@@ -285,19 +310,19 @@
           </div>
           <div class="hero-proof"><span class="proof-mark">✓</span> Call or WhatsApp to confirm medicine availability.</div>
         </div>
-        <div class="hero-visual">
+        <div class="hero-visual perspective-stage" id="hero-3d-zone"><div class="hero-3d-stack preserve-3d" id="hero-stack"><div class="hero-layer-base">
           <div class="hero-photo">
             <img src="photo-storefront.jpg" width="1280" height="960" alt="Bholenath Medical Store storefront on Baroi Road, Mundra" fetchpriority="high">
           </div>
-          <div class="photo-caption">
+          <div class="photo-caption hero-layer-top">
             <strong>Visit us in Mundra</strong>
             <span>K.R. Mansion · Near Bus Station · Baroi Road</span>
           </div>
-        </div>
+        </div><div class="hero-float-chip hero-float-one hero-layer-mid">BMS · Better Medical Solutions</div><div class="hero-float-chip hero-float-two hero-layer-top">Mundra · Kutch</div></div></div>
       </div>
     </section>
 
-    <section class="quick-strip" aria-label="Store information">
+    <section class="reveal quick-strip" aria-label="Store information">
       <div class="container quick-grid">
         <div class="quick-item">
           <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5z"/><path d="M9 3v18M9 8h11"/></svg></span>
@@ -314,7 +339,7 @@
       </div>
     </section>
 
-    <section class="section section-soft" id="services">
+    <section class="reveal section section-soft" id="services">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">At BMS</div>
@@ -322,31 +347,31 @@
           <p>Explore the types of products available at our store. Availability may vary, so please contact us before visiting for a specific item.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card">
+          <article class="service-card tilt-card"><div class="tilt-card-content">
             <span class="service-icon has-art"><img src="Graphics/png%20files/tablet%20logo.png" width="58" height="58" alt="" loading="lazy"></span>
             <h3>Prescription medicines</h3>
             <p>Medicines supplied against a valid prescription, as applicable.</p>
-          </article>
-          <article class="service-card">
+          </div><span class="card-glare" aria-hidden="true"></span></article>
+          <article class="service-card tilt-card"><div class="tilt-card-content">
             <span class="service-icon has-art"><img src="Graphics/png%20files/Anti-Infective%20logo.png" width="58" height="58" alt="" loading="lazy"></span>
             <h3>OTC &amp; first aid</h3>
             <p>Selected over-the-counter products and everyday first-aid essentials.</p>
-          </article>
-          <article class="service-card">
+          </div><span class="card-glare" aria-hidden="true"></span></article>
+          <article class="service-card tilt-card"><div class="tilt-card-content">
             <span class="service-icon has-art"><img src="Graphics/png%20files/soft%20capsule%20logo.png" width="58" height="58" alt="" loading="lazy"></span>
             <h3>Wellness essentials</h3>
             <p>Selected vitamins, supplements and personal-care essentials.</p>
-          </article>
-          <article class="service-card">
+          </div><span class="card-glare" aria-hidden="true"></span></article>
+          <article class="service-card tilt-card"><div class="tilt-card-content">
             <span class="service-icon has-art"><img src="Graphics/png%20files/inhaler%20logo.png" width="58" height="58" alt="" loading="lazy"></span>
             <h3>Health devices</h3>
             <p>Selected home health monitoring devices and related accessories.</p>
-          </article>
+          </div><span class="card-glare" aria-hidden="true"></span></article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="reveal section" id="about">
       <div class="container about-grid">
         <div class="about-mark">
           <img src="logo-small.png" width="240" height="240" alt="BMS — Bholenath Medical Store logo" loading="lazy">
@@ -367,7 +392,7 @@
       </div>
     </section>
 
-    <section class="section section-soft" id="store">
+    <section class="reveal section section-soft" id="store">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Our location</div>
@@ -389,7 +414,7 @@
       </div>
     </section>
 
-    <section class="section" id="visit">
+    <section class="reveal section" id="visit">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Visit or contact</div>
@@ -397,7 +422,7 @@
           <p>Call or message the store for assistance before your visit.</p>
         </div>
         <div class="visit-grid">
-          <article class="visit-card">
+          <article class="visit-card tilt-card"><div class="tilt-card-content">
             <h3>Store details</h3>
             <div class="visit-detail">
               <img src="Graphics/png%20files/location%20logo.png" width="24" height="24" alt="" loading="lazy">
@@ -410,8 +435,8 @@
             <div class="visit-actions">
               <a class="button button-primary" href="https://www.google.com/maps/dir/?api=1&destination=Bholenath+Medical+Store%2C+K.R.+Mansion%2C+Baroi+Road%2C+Mundra%2C+Gujarat+370421" target="_blank" rel="noopener noreferrer">Get directions</a>
             </div>
-          </article>
-          <article class="visit-card">
+          </div><span class="card-glare" aria-hidden="true"></span></article>
+          <article class="visit-card tilt-card"><div class="tilt-card-content">
             <h3>Speak to our team</h3>
             <div class="visit-detail">
               <img src="Graphics/png%20files/call%20logo.png" width="24" height="24" alt="" loading="lazy">
@@ -422,12 +447,12 @@
               <span><strong>WhatsApp</strong><a href="https://wa.me/918980043357?text=Hello%20Bholenath%20Medical%20Store%2C%20I%20would%20like%20to%20check%20medicine%20availability." target="_blank" rel="noopener noreferrer">Message BMS</a></span>
             </div>
             <p class="hours-note">Please call ahead to confirm medicine availability and current store hours.</p>
-          </article>
+          </div><span class="card-glare" aria-hidden="true"></span></article>
         </div>
       </div>
     </section>
 
-    <section class="contact-band">
+    <section class="reveal contact-band">
       <div class="container contact-inner">
         <div>
           <h2>Need to check a medicine?</h2>
@@ -467,23 +492,23 @@
   </div>
 
   <script>
-    const menuButton = document.getElementById("menuToggle");
-    const siteNav = document.getElementById("siteNav");
-    menuButton.addEventListener("click", () => {
-      const isOpen = siteNav.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-      menuButton.textContent = isOpen ? "×" : "☰";
+    const menuButton=document.getElementById("menuToggle"),siteNav=document.getElementById("siteNav");
+    menuButton.addEventListener("click",()=>{const open=siteNav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");menuButton.textContent=open?"×":"☰";});
+    siteNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{siteNav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.setAttribute("aria-label","Open navigation menu");menuButton.textContent="☰";}));
+    document.getElementById("year").textContent=new Date().getFullYear();
+    const finePointer=window.matchMedia("(pointer:fine)").matches,reducedMotion=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const heroZone=document.getElementById("hero-3d-zone"),heroStack=document.getElementById("hero-stack");
+    if(heroZone&&heroStack&&finePointer&&!reducedMotion){
+      heroZone.addEventListener("mousemove",event=>{const r=heroZone.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;heroStack.style.transform=`rotateX(${-y*16}deg) rotateY(${x*16}deg)`;});
+      heroZone.addEventListener("mouseleave",()=>{heroStack.style.transform="rotateX(0deg) rotateY(0deg)";});
+    }
+    if(finePointer&&!reducedMotion)document.querySelectorAll(".tilt-card").forEach(card=>{
+      card.addEventListener("mousemove",event=>{const r=card.getBoundingClientRect(),x=event.clientX-r.left,y=event.clientY-r.top,cx=r.width/2,cy=r.height/2,rx=(y-cy)/cy*-7,ry=(x-cx)/cx*7;card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;card.style.setProperty("--mouse-x",`${x/r.width*100}%`);card.style.setProperty("--mouse-y",`${y/r.height*100}%`);});
+      card.addEventListener("mouseleave",()=>{card.style.transform="rotateX(0deg) rotateY(0deg) scale3d(1,1,1)";});
     });
-    siteNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        siteNav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation menu");
-        menuButton.textContent = "☰";
-      });
-    });
-    document.getElementById("year").textContent = new Date().getFullYear();
+    const revealItems=document.querySelectorAll(".reveal");
+    if(reducedMotion||!("IntersectionObserver" in window))revealItems.forEach(el=>el.classList.add("active"));
+    else{const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("active");observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});revealItems.forEach(el=>observer.observe(el));}
   </script>
 </body>
 </html>
